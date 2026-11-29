@@ -2,6 +2,8 @@
 
 ## Switch (10)
 A two-state toggle (ON/OFF), common in settings screens. It is a **controlled component**: you own the value.
+The exercise starts with a basic gray/green switch and then shows a custom switch that also changes the text color.
+[Switch article](https://www.geeksforgeeks.org/react-native/react-native-switch-api/)
 
 ```tsx
 const [enabled, setEnabled] = useState(false);
@@ -11,7 +13,8 @@ const [enabled, setEnabled] = useState(false);
 Props: `value`, `onValueChange` (receives the new boolean), `disabled`, `trackColor`, `thumbColor`, `ios_backgroundColor`, `style`, `testID`.
 
 ## Alert API (10.1)
-Native dialogs with a title, message and buttons.
+Try **Show Alert** for the one-button dialog and **Click me** for the Cancel/OK example. The page shows which button callback ran.
+[Alert article](https://www.geeksforgeeks.org/react-native/react-native-alert-api/)
 
 ```tsx
 Alert.alert('GeeksforGeeks', 'How are you!', [
@@ -29,7 +32,7 @@ Parameters: `title`, `message`, `buttons` (array of `{ text, onPress, style }`),
 `Alert.prompt(title, message, callbackOrButtons, type, defaultValue, keyboardType)`; `type` is `plain-text`, `secure-text` or `login-password`.
 
 ## Gotchas
-- `Alert.alert` does **nothing on web**; the app falls back to `window.alert` / `confirm` / `prompt` (`mobile/src/lessons/alert.ts`).
+- On web, Lesson 10 uses the browser’s `window.alert`, `window.confirm`, and `window.prompt` for the three dialogs.
 - Button `onPress` callbacks are how you react to the user's choice (confirm a delete, cancel, etc.).
 
 ## Check yourself

@@ -4,7 +4,7 @@ Notes to revise from. Each lesson maps to a book chapter and to a file in
 `mobile/src/lessons/`. The app’s Lessons screen contains the runnable examples.
 The [GeeksforGeeks React Native tutorial](https://www.geeksforgeeks.org/react-native/react-native-tutorial/)
 lists the original exercises under React Native Components and React Native API.
-Open an exercise in Lessons 7–9 and use **Read the GeeksforGeeks article** to
+Open an exercise in Lessons 7–10 and use **Read the GeeksforGeeks article** to
 compare it with its individual source.
 
 | Lesson | Book chapter | Topics | Code |
