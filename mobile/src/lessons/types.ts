@@ -5,6 +5,8 @@ export type Example = {
   title: string;
   description: string;
   Component: ComponentType;
+  article?: string;
+  ownsScroll?: boolean;
 };
 
 export type Lesson = {

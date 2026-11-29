@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Pressable, ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ExternalLink } from '@/components/external-link';
 import { lessons, upcomingLessons } from '@/lessons';
 
 const WIDE = 900;
@@ -153,7 +154,7 @@ export default function LessonsScreen() {
   );
 
   const exampleView = example && (
-    <View>
+    <View style={example.ownsScroll ? { flex: 1 } : undefined}>
       {!wide && (
         <Pressable accessibilityRole="button" onPress={() => setExampleId(null)} style={{ marginBottom: 16 }}>
           <Text className="font-semibold text-emerald-700">‹ Back to Lesson {lesson.id}</Text>
@@ -165,9 +166,16 @@ export default function LessonsScreen() {
       <Text className="text-3xl font-bold text-slate-900" style={{ marginTop: 6 }}>
         {example.title}
       </Text>
-      <Text className="text-base text-slate-500" style={{ marginTop: 4, marginBottom: 24 }}>
+      <Text className="text-base text-slate-500" style={{ marginTop: 4, marginBottom: example.article ? 8 : 24 }}>
         {example.description}
       </Text>
+      {example.article && (
+        <ExternalLink
+          className="mb-5 self-start font-semibold text-emerald-700 underline"
+          href={`https://www.geeksforgeeks.org/react-native/${example.article}/`}>
+          Read the GeeksforGeeks article
+        </ExternalLink>
+      )}
       <example.Component />
     </View>
   );
@@ -185,10 +193,22 @@ export default function LessonsScreen() {
             <Text className="text-lg font-bold text-slate-900">{lesson.title}</Text>
             {exampleList}
           </ScrollView>
-          <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 40 }}>
-            {exampleView}
-          </ScrollView>
+          {example?.ownsScroll ? (
+            <View style={{ flex: 1, padding: 40 }}>{exampleView}</View>
+          ) : (
+            <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: 40 }}>
+              {exampleView}
+            </ScrollView>
+          )}
         </View>
+      </SafeAreaView>
+    );
+  }
+
+  if (example?.ownsScroll) {
+    return (
+      <SafeAreaView style={{ flex: 1, backgroundColor: '#f8fafc', padding: 20 }}>
+        {exampleView}
       </SafeAreaView>
     );
   }

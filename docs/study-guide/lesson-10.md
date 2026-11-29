@@ -25,7 +25,6 @@ Parameters: `title`, `message`, `buttons` (array of `{ text, onPress, style }`),
 |---|---|
 | `Alert.alert()` | main one |
 | `Alert.prompt()` | dialog with a text field, **iOS only** |
-| `Alert.dismissAll()` | close shown alerts |
 
 `Alert.prompt(title, message, callbackOrButtons, type, defaultValue, keyboardType)`; `type` is `plain-text`, `secure-text` or `login-password`.
 

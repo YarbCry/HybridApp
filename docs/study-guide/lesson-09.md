@@ -13,18 +13,18 @@ const value = await AsyncStorage.getItem('username'); // string | null
 | `setItem(key, value)` | save |
 | `getItem(key)` | read (null if missing) |
 | `removeItem(key)` | delete one |
-| `clear()` | delete everything |
+| `clear()` | remove all AsyncStorage keys for the app |
 | `getAllKeys()` | list keys |
 | `multiSet / multiGet / multiRemove` | several at once |
 
-Install: `npx expo install @react-native-async-storage/async-storage`. Only strings are stored; use `JSON.stringify` / `JSON.parse` for objects. Good for settings and login info, not for large data. Wrap calls in `try/catch`.
+Install with `npx expo install @react-native-async-storage/async-storage`. Use `JSON.stringify` and `JSON.parse` for objects. Use AsyncStorage for small, non-sensitive values such as settings and wrap calls in `try/catch`. The name and add/get examples each save, read, and remove a separate key.
 
 ## Button (9.2)
-`<Button title="Click Me" onPress={fn} color="..." disabled />`. Limited styling. Counter pattern:
+`<Button title="Click Me" onPress={fn} color="..." disabled />`. The first button in the exercise opens an alert. The second updates a counter.
 
 ```tsx
 const [count, setCount] = useState(0);
-<Button title="Click Me" onPress={() => setCount(count + 1)} />
+<Button title="Click Me" onPress={() => setCount((current) => current + 1)} />
 ```
 
 ## TextInput (9.3)
