@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Alert, Platform, Pressable, Switch, Text, View } from 'react-native';
+import { Alert, Button, Platform, Switch, Text, View } from 'react-native';
 
 import type { Lesson } from './types';
 
@@ -11,36 +11,33 @@ const card = {
   padding: 20,
 } as const;
 
-function Btn({ title, onPress }: { title: string; onPress: () => void }) {
-  return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={onPress}
-      style={({ pressed }) => ({
-        backgroundColor: '#2563eb',
-        opacity: pressed ? 0.8 : 1,
-        borderRadius: 10,
-        paddingVertical: 12,
-        alignItems: 'center',
-      })}>
-      <Text style={{ color: '#fff', fontWeight: '600' }}>{title}</Text>
-    </Pressable>
-  );
-}
-
-/* 10 Switch: ON/OFF state with custom track and thumb colours */
 function SwitchExample() {
-  const [enabled, setEnabled] = useState(false);
+  const [basicEnabled, setBasicEnabled] = useState(false);
+  const [customEnabled, setCustomEnabled] = useState(false);
+
   return (
-    <View style={{ ...card, alignItems: 'center', gap: 20 }}>
-      <Text style={{ fontSize: 24, fontWeight: '700', color: enabled ? 'red' : 'green' }}>GeeksforGeeks</Text>
-      <Switch
-        trackColor={{ false: '#43f746', true: '#63dff2' }}
-        thumbColor={enabled ? '#faf68c' : '#e243f7'}
-        onValueChange={setEnabled}
-        value={enabled}
-      />
-      <Text style={{ color: '#64748b' }}>Switch is {enabled ? 'ON' : 'OFF'}</Text>
+    <View style={{ gap: 12 }}>
+      <View style={{ ...card, alignItems: 'center', gap: 12 }}>
+        <Text className="font-semibold text-slate-900">Basic switch</Text>
+        <Switch
+          accessibilityLabel="Basic switch"
+          trackColor={{ false: 'gray', true: 'green' }}
+          thumbColor="white"
+          onValueChange={setBasicEnabled}
+          value={basicEnabled}
+        />
+      </View>
+      <View style={{ ...card, alignItems: 'center', gap: 12 }}>
+        <Text style={{ fontSize: 24, fontWeight: '700', color: customEnabled ? 'red' : 'green' }}>GeeksforGeeks</Text>
+        <Switch
+          accessibilityLabel="Custom color switch"
+          trackColor={{ false: '#43f746', true: '#63dff2' }}
+          thumbColor={customEnabled ? '#faf68c' : '#e243f7'}
+          onValueChange={setCustomEnabled}
+          value={customEnabled}
+        />
+        <Text style={{ color: '#64748b' }}>Switch is {customEnabled ? 'ON' : 'OFF'}</Text>
+      </View>
     </View>
   );
 }
@@ -48,8 +45,21 @@ function SwitchExample() {
 /* 10.1 Alert.alert with Cancel / OK buttons and callbacks */
 function AlertButtonsExample() {
   const [result, setResult] = useState('No button pressed yet');
+  const [simpleResult, setSimpleResult] = useState('No button pressed yet');
 
-  const show = () => {
+  const showSimpleAlert = () => {
+    const title = 'Alert Title';
+    const message = 'This is a simple alert message';
+    const acknowledge = () => setSimpleResult('OK Pressed');
+    if (Platform.OS === 'web') {
+      window.alert(`${title}\n${message}`);
+      acknowledge();
+    } else {
+      Alert.alert(title, message, [{ text: 'OK', onPress: acknowledge }]);
+    }
+  };
+
+  const showConfirmAlert = () => {
     if (Platform.OS === 'web') {
       // Alert.alert is a no-op on web, so confirm() stands in for Cancel / OK.
       setResult(window.confirm('GeeksforGeeks\nHow are you!') ? 'OK Pressed' : 'Cancel Pressed');
@@ -63,9 +73,15 @@ function AlertButtonsExample() {
 
   return (
     <View style={{ gap: 12 }}>
-      <Btn title="Click me" onPress={show} />
-      <View style={card}>
-        <Text style={{ fontSize: 18, color: '#0f172a' }}>{result}</Text>
+      <View style={{ ...card, gap: 12 }}>
+        <Text className="font-semibold text-slate-900">One-button alert</Text>
+        <Button title="Show Alert" onPress={showSimpleAlert} />
+        <Text accessibilityLiveRegion="polite" className="text-slate-700">{simpleResult}</Text>
+      </View>
+      <View style={{ ...card, gap: 12 }}>
+        <Text className="font-semibold text-slate-900">Cancel and OK</Text>
+        <Button title="Click me" onPress={showConfirmAlert} />
+        <Text accessibilityLiveRegion="polite" className="text-slate-700">{result}</Text>
       </View>
     </View>
   );
@@ -87,7 +103,7 @@ function AlertPromptExample() {
 
   return (
     <View style={{ gap: 12 }}>
-      <Btn title="Open prompt" onPress={show} />
+      <Button title="Open prompt" onPress={show} />
       <View style={card}>
         <Text style={{ fontSize: 18, color: '#0f172a' }}>You entered: {text || '—'}</Text>
         <Text style={{ marginTop: 8, color: '#64748b' }}>
@@ -102,8 +118,8 @@ export const lesson10: Lesson = {
   id: 10,
   title: 'Switch and Alert API',
   examples: [
-    { id: 'switch', title: 'Switch', description: 'Toggle ON/OFF with custom track and thumb colours.', Component: SwitchExample },
-    { id: 'alert-buttons', title: 'Alert.alert', description: 'A dialog with Cancel and OK buttons and callbacks.', Component: AlertButtonsExample },
-    { id: 'alert-prompt', title: 'Alert.prompt', description: 'A dialog with a text input (iOS only).', Component: AlertPromptExample },
+    { id: 'switch', title: 'Switch', description: 'Try the basic toggle and the custom switch that changes the text color.', Component: SwitchExample, article: 'react-native-switch-api' },
+    { id: 'alert-buttons', title: 'Alert.alert', description: 'Try a one-button alert and a Cancel/OK dialog with callbacks.', Component: AlertButtonsExample, article: 'react-native-alert-api' },
+    { id: 'alert-prompt', title: 'Alert.prompt', description: 'Enter a name in the iOS prompt or its web equivalent.', Component: AlertPromptExample, article: 'react-native-alert-api' },
   ],
 };

@@ -5,7 +5,10 @@ A spinning loader that tells the user work is in progress.
 
 ```tsx
 const [loading, setLoading] = useState(true);
-useEffect(() => { setTimeout(() => setLoading(false), 3000); }, []);
+useEffect(() => {
+  const timer = setTimeout(() => setLoading(false), 3000);
+  return () => clearTimeout(timer);
+}, []);
 return loading ? <ActivityIndicator size="large" color="blue" /> : <Text>Loaded!</Text>;
 ```
 Props: `animating`, `color`, `size` (`'small'` | `'large'`), `hidesWhenStopped` (iOS), `style`.
@@ -32,10 +35,11 @@ Props: `onPress`, `onLongPress`, `underlayColor`, `activeOpacity`, `disabled`, `
 
 ## FlatList (8.5)
 ```tsx
-<FlatList data={fruits} renderItem={({ item }) => <Text>{item}</Text>} keyExtractor={(item, i) => i.toString()} />
+<FlatList data={fruits} renderItem={({ item }) => <Text>{item}</Text>} keyExtractor={(item) => item} />
 ```
 - `data`: the array. `renderItem`: how to draw one row. `keyExtractor`: a unique key per row.
-- Extras used in the app: `ListHeaderComponent`, `ListFooterComponent`, `ListEmptyComponent`, `ItemSeparatorComponent`, `numColumns`, `horizontal`, `onRefresh`/`refreshing` (pull to refresh), `extraData` (force re-render when outside state changes).
+- The rows demo uses `ListHeaderComponent`, `ListEmptyComponent`, and `ItemSeparatorComponent`. Tap **Show empty list** to see the empty state and **Restore topics** to bring back the rows.
+- Other options include `ListFooterComponent`, `numColumns`, `horizontal`, `onRefresh`/`refreshing` (pull to refresh), and `extraData` (re-render when outside state changes).
 - Methods: `scrollToEnd()`, `scrollToIndex()`.
 
 ## Check yourself

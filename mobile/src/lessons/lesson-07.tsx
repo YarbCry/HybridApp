@@ -1,56 +1,31 @@
-import { useState } from 'react';
 import { router } from 'expo-router';
-import { Alert, Button, FlatList, Platform, Pressable, ScrollView, Text, View } from 'react-native';
+import { Button, FlatList, ScrollView, Text, View } from 'react-native';
 
 import { showAlert } from './alert';
+import ImportCard, { ImportNote } from './lesson-07-import-card';
+import { TopicRow } from './topic-row';
 import type { Lesson } from './types';
 
 const topics = ['Data Structures', 'STL', 'C++', 'Java', 'Python', 'ReactJS', 'Angular', 'NodeJS'];
+const basicItems = ['Item 1', 'Item 2', 'Item 3'];
 
-const products = Array.from({ length: 15 }, (_, i) => ({
-  id: String(i + 1),
-  name: `Item ${i + 1}`,
-  price: (i + 1) * 10,
-}));
-
-function ViewTextExample() {
+function ImportingComponentsExample() {
   return (
-    <View className="rounded-2xl bg-emerald-700 p-6">
-      <Text className="text-xl font-bold text-white">View + Text</Text>
-      <Text className="mt-2 text-base text-emerald-50">
-        This green card is a View containing two Text components.
-      </Text>
-    </View>
-  );
-}
-
-function AlertExample() {
-  const show = () =>
-    Platform.OS === 'web'
-      ? window.alert('Welcome to Lesson 7!')
-      : Alert.alert('Lesson 7', 'Welcome to React Native components!');
-  return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={show}
-      className="items-center rounded-xl bg-emerald-600 px-5 py-4 active:bg-emerald-700">
-      <Text className="font-semibold text-white">Show alert</Text>
-    </Pressable>
-  );
-}
-
-function ButtonAlertExample() {
-  return (
-    <View style={{ alignItems: 'center', padding: 24, backgroundColor: '#fff', borderRadius: 16, borderWidth: 1, borderColor: '#e2e8f0' }}>
-      <Button title="Press Me" color="green" onPress={() => showAlert('Welcome To GeeksForGeeks..')} />
-    </View>
-  );
-}
-
-function HelloExample() {
-  return (
-    <View style={{ backgroundColor: '#008000', alignItems: 'center', justifyContent: 'center', height: 200, borderRadius: 16 }}>
-      <Text style={{ color: '#fff', fontSize: 20 }}>GeeksforGeeks</Text>
+    <View className="gap-4">
+      <ImportCard>
+        <ImportNote label="Import View and Text" code="import { View, Text } from 'react-native';" />
+        <View className="h-32 items-center justify-center bg-green-700">
+          <Text className="text-lg text-white">GeeksforGeeks</Text>
+        </View>
+      </ImportCard>
+      <ImportCard>
+        <ImportNote label="Import Button and Alert" code="import { Alert, Button } from 'react-native';" />
+        <Button title="Press Me" color="green" onPress={() => showAlert('Welcome to GeeksforGeeks!')} />
+      </ImportCard>
+      <ImportCard>
+        <ImportNote label="Default import" code="import ImportCard from './lesson-07-import-card';" />
+        <ImportNote label="Combined import" code="import ImportCard, { ImportNote } from './lesson-07-import-card';" />
+      </ImportCard>
     </View>
   );
 }
@@ -86,71 +61,44 @@ function ScrollItemsExample() {
   );
 }
 
-function ScrollViewExample() {
+function ListViewMigrationExample() {
   return (
-    <ScrollView
-      nestedScrollEnabled
-      style={{ height: 380, borderRadius: 16, borderWidth: 1, borderColor: '#e2e8f0', backgroundColor: '#fff' }}
-      contentContainerStyle={{ padding: 16 }}>
-      {topics.map((t) => (
-        <Text key={t} className="text-base text-slate-800" style={{ paddingVertical: 16, borderBottomWidth: 1, borderBottomColor: '#f1f5f9' }}>
-          {t}
-        </Text>
-      ))}
-    </ScrollView>
-  );
-}
-
-function FlatListExample() {
-  return (
-    <FlatList
-      data={products}
-      keyExtractor={(item) => item.id}
-      contentContainerStyle={{ gap: 12 }}
-      scrollEnabled={false}
-      renderItem={({ item }) => (
-        <View className="flex-row items-center justify-between rounded-xl border border-slate-200 bg-white px-4 py-4">
-          <Text className="text-base font-medium text-slate-900">{item.name}</Text>
-          <Text className="font-semibold text-emerald-700">${item.price}</Text>
-        </View>
-      )}
-    />
+    <View className="gap-4">
+      <ImportCard>
+        <ImportNote label="Legacy ListView API" code={'const source = new ListView.DataSource({\n  rowHasChanged: (previous, next) => previous !== next,\n}).cloneWithRows(items);\n<ListView dataSource={source} renderRow={drawRow} />'} />
+        <ImportNote label="Current React Native API" code="<FlatList data={items} renderItem={({ item }) => drawRow(item)} />" />
+      </ImportCard>
+      <ImportCard>
+        <Text className="font-semibold text-slate-900">Three-item list</Text>
+        <FlatList
+          data={basicItems}
+          keyExtractor={(item) => item}
+          scrollEnabled={false}
+          renderItem={({ item }) => <Text className="p-2 text-base text-slate-900">{item}</Text>}
+        />
+      </ImportCard>
+      <ImportCard>
+        <Text className="font-semibold text-slate-900">Topic list with custom rows</Text>
+        <FlatList
+          data={topics}
+          keyExtractor={(topic) => topic}
+          scrollEnabled={false}
+          renderItem={({ item }) => <TopicRow title={item} />}
+        />
+      </ImportCard>
+    </View>
   );
 }
 
 function TabsExample() {
-  const [active, setActive] = useState<'Home' | 'Settings'>('Home');
   return (
-    <View>
-      <View className="flex-row gap-2">
-        {(['Home', 'Settings'] as const).map((tab) => (
-          <Pressable
-            key={tab}
-            accessibilityRole="tab"
-            accessibilityState={{ selected: active === tab }}
-            onPress={() => setActive(tab)}
-            className={`flex-1 items-center rounded-xl px-4 py-3 ${active === tab ? 'bg-emerald-700' : 'bg-slate-200'}`}>
-            <Text className={active === tab ? 'font-semibold text-white' : 'font-semibold text-slate-700'}>
-              {tab}
-            </Text>
-          </Pressable>
-        ))}
-      </View>
-      <View className="mt-2 rounded-xl bg-white p-5">
-        <Text className="text-base text-slate-800">{active} tab content</Text>
-      </View>
-    </View>
+    <Button title="Open bottom tabs" color="#047857" onPress={() => router.push('/tabs-demo')} />
   );
 }
 
 function DrawerExample() {
   return (
-    <Pressable
-      accessibilityRole="button"
-      onPress={() => router.push('/drawer-demo')}
-      className="items-center rounded-xl bg-slate-900 px-5 py-4">
-      <Text className="font-semibold text-white">Open drawer</Text>
-    </Pressable>
+    <Button title="Open drawer demo" color="#047857" onPress={() => router.push('/drawer-demo')} />
   );
 }
 
@@ -158,14 +106,10 @@ export const lesson07: Lesson = {
   id: 7,
   title: 'React Native components',
   examples: [
-    { id: 'hello', title: 'Styled Text in a View', description: 'The book\'s GeeksforGeeks green screen.', Component: HelloExample },
-    { id: 'view-text', title: 'View + Text', description: 'A View containing Text components.', Component: ViewTextExample },
-    { id: 'alert', title: 'Alert', description: 'Show a native alert from a button.', Component: AlertExample },
-    { id: 'button-alert', title: 'Button + Alert', description: 'The built-in Button component showing an alert.', Component: ButtonAlertExample },
-    { id: 'scrollview', title: 'ScrollView', description: 'Scroll a fixed-height panel.', Component: ScrollViewExample },
-    { id: 'scroll-items', title: 'ScrollView: items', description: 'Fifteen items with Order buttons, as in the book.', Component: ScrollItemsExample },
-    { id: 'flatlist', title: 'FlatList', description: 'Replacement for the removed ListView.', Component: FlatListExample },
-    { id: 'tabs', title: 'Tab navigation', description: 'Switch panels with local tab state.', Component: TabsExample },
-    { id: 'drawer', title: 'Drawer navigation', description: 'Real Expo Router drawer with 3 routes.', Component: DrawerExample },
+    { id: 'component-imports', title: 'Importing a Component', description: 'Try the green View and Text example, then press the Button to show an alert.', Component: ImportingComponentsExample, article: 'how-to-import-components-in-react-native' },
+    { id: 'flatlist', title: 'ListView', description: 'Compare the legacy API with FlatList and run both list exercises.', Component: ListViewMigrationExample, article: 'react-native-listview-component' },
+    { id: 'scroll-items', title: 'ScrollView', description: 'Scroll through fifteen products with prices and Order buttons.', Component: ScrollItemsExample, article: 'react-native-scrollview-component' },
+    { id: 'tabs', title: 'Tab Navigation', description: 'Switch between Home, Notifications, and Settings with the bottom bar.', Component: TabsExample, article: 'react-native-tab-navigation-component' },
+    { id: 'drawer', title: 'Drawer Navigation', description: 'Use the side menu to open Home, Notifications, or About.', Component: DrawerExample, article: 'react-native-drawer-navigation-component' },
   ],
 };
